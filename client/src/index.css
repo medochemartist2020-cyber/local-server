@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Architects+Daughter&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Fira+Code:wght@400;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Modern Dark Theme */
+  --background: 222 47% 6%;
+  --foreground: 213 31% 91%;
+  
+  --primary: 180 100% 50%; /* Electric Teal (Cyan - Chemistry vibe) */
+  --primary-foreground: 222 47% 6%;
+  
+  --secondary: 280 100% 70%; /* Purple (Potassium flame color) */
+  --secondary-foreground: 222 47% 6%;
+  
+  --accent: 60 100% 50%; /* Sulfur Yellow */
+  --accent-foreground: 222 47% 6%;
+  
+  --success: 142 70% 50%;
+  --success-foreground: 222 47% 6%;
+  
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 210 40% 98%;
+
+  --muted: 222 47% 12%;
+  --muted-foreground: 215 20% 65%;
+  
+  --border: 222 47% 15%;
+  --input: 222 47% 15%;
+  --ring: 250 100% 70%;
+  
+  --radius: 1rem;
+  
+  /* Fonts */
+  --font-display: system-ui, -apple-system, sans-serif;
+  --font-body: system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+    background-image: 
+      radial-gradient(at 0% 0%, hsla(250, 100%, 65%, 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, hsla(180, 80%, 45%, 0.1) 0px, transparent 50%),
+      linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.4));
+    background-attachment: fixed;
+    background-color: hsl(222 47% 4%);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-tight text-foreground;
+  }
+}
+
+/* Glassmorphism adjustments for dark theme */
+.glass-panel {
+  @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl;
+}
+
+/* Custom UI Components Overrides */
+.bg-card {
+  @apply bg-white/5 backdrop-blur-md border-white/10;
+}
+
+.text-card-foreground {
+  @apply text-foreground;
+}
+
+.bg-popover {
+  @apply bg-zinc-900 border-white/10;
+}
+
+.text-popover-foreground {
+  @apply text-foreground;
+}
+
+.border-input {
+  @apply border-white/15;
+}
+
+.bg-secondary {
+  @apply bg-zinc-800;
+}
+
+.text-secondary-foreground {
+  @apply text-zinc-100;
+}
+
+.bg-muted {
+  @apply bg-zinc-900;
+}
+
+.text-muted-foreground {
+  @apply text-zinc-400;
+}
+
+/* Custom Animation Classes */
+.animate-in-up {
+  animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+@keyframes slideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card-hover {
+  @apply transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl;
+}
